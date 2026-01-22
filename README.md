@@ -1,17 +1,22 @@
-# Sample Hardhat 3 Beta Project (`node:test` and `viem`)
+# ETH Tip Jar
 
-This project showcases a Hardhat 3 Beta project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
-
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+A Solidity smart contract built with Hardhat 3 that allows users to send tips in ETH with optional messages.
 
 ## Project Overview
 
-This example project includes:
+This project is a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+Features:
+
+- A simple `TipJar` smart contract for receiving tips
+- Owner-based withdrawal functionality
+- Event logging for all tip transactions
+- Comprehensive test suite using `node:test` and `viem`
+- Deployed on Sepolia testnet
+
+## Deployment
+
+**Contract Address (Sepolia):** [0x0e54a8B9ce9644AE19cc69A2372305Fa9C3b3821](https://sepolia.etherscan.io/address/0x0e54a8B9ce9644AE19cc69A2372305Fa9C3b3821)
 
 ## Usage
 
@@ -30,28 +35,18 @@ npx hardhat test solidity
 npx hardhat test nodejs
 ```
 
-### Make a deployment to Sepolia
+### Deploying to Sepolia
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+To deploy to Sepolia, you need an account with funds. The Hardhat configuration includes a `SEPOLIA_PRIVATE_KEY` configuration variable.
 
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+Set the private key using `hardhat-keystore`:
 
 ```shell
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Then deploy:
 
 ```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+npx hardhat ignition deploy --network sepolia ignition/modules/TipJar.ts
 ```

@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-dc74149a60432bfc6dfd32431f6df8088fc27a7b",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/TipJar.sol": "project/contracts/TipJar.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/TipJar.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\ncontract TipJar {\n    address public immutable owner;\n    uint256 public totalTips;\n\n    event NewTip(address indexed from, uint256 amount, string message);\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function tip(string memory _message) public payable {\n        require(msg.value > 0, \"You cannot tip 0 ETH\");\n\n        totalTips += msg.value;\n        emit NewTip(msg.sender, msg.value, _message);\n    }\n\n    function withdraw() public {\n        require(msg.sender == owner, \"Only the owner can withdraw\");\n\n        uint256 balance = address(this).balance;\n        (bool success, ) = owner.call{value: balance}(\"\");\n        require(success, \"Withdrawal failed\");\n    }\n}\n"
+      }
+    }
+  }
+}
